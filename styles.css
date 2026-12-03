@@ -81,7 +81,7 @@ body {
     width: 100%;
     min-height: 64px;
     background: rgba(255,255,255,.96);
-    backdrop-filter: blur(14px);
+    backdrop-filter: none;
     border-bottom: 1px solid var(--border);
     box-shadow: 0 4px 18px rgba(11,31,58,.06);
 }
@@ -2113,4 +2113,46 @@ button:focus-visible {
     font-size: 14px;
     font-weight: 600;
     letter-spacing: .2px;
+}
+
+
+/* =========================================================
+   SMOOTHNESS AND RENDERING OPTIMIZATION
+   Keep the visual design while reducing paint and off-screen work.
+   ========================================================= */
+.nav-bar {
+    background: rgba(255, 255, 255, .98);
+}
+
+/* Defer rendering of project cards until they approach the viewport. */
+#projects .project-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 620px;
+}
+
+/* Prefer compositor-friendly motion and shorter interaction feedback. */
+#projects .project-card,
+.expertise-item,
+.project-metrics > div,
+#resume .card,
+.screenshot-card,
+.contact-action {
+    transition-duration: .18s;
+}
+
+/* Avoid expensive decorative grid painting during pointer hover. */
+#projects .project-card::after {
+    background-image: none;
+}
+
+@media (max-width: 768px) {
+    /* Touch devices do not need hover animation or shadow repainting. */
+    #projects .project-card,
+    .expertise-item,
+    .project-metrics > div,
+    #resume .card,
+    .screenshot-card,
+    .contact-action {
+        transition-duration: .15s;
+    }
 }
