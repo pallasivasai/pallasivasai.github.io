@@ -61,3 +61,71 @@ $(document).ready(function(){
         }
     });
 });
+
+
+// === SAI SQL LENS: live mouse detection, spotlight and 3D card response ===
+(function () {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!finePointer || reducedMotion) return;
+
+    const targets = [
+        '#projects .project-card', '.expertise-item', '.contact-action',
+        '.screenshot-card', '#resume .card', '.database-node'
+    ].join(',');
+
+    let rafPending = false;
+    let latestEvent = null;
+
+    function updatePointer(event) {
+        latestEvent = event;
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+            rafPending = false;
+            if (!latestEvent) return;
+            const x = latestEvent.clientX;
+            const y = latestEvent.clientY;
+            document.documentElement.style.setProperty('--pointer-x', x + 'px');
+            document.documentElement.style.setProperty('--pointer-y', y + 'px');
+
+            const el = document.elementFromPoint(x, y);
+            const card = el && el.closest(targets);
+            document.querySelectorAll('.pointer-active').forEach(node => {
+                if (node !== card) {
+                    node.classList.remove('pointer-active');
+                    node.style.removeProperty('--card-pointer-x');
+                    node.style.removeProperty('--card-pointer-y');
+                    node.style.removeProperty('--pointer-rotate-x');
+                    node.style.removeProperty('--pointer-rotate-y');
+                    node.style.removeProperty('transform');
+                }
+            });
+            if (!card) return;
+
+            const rect = card.getBoundingClientRect();
+            const px = (x - rect.left) / rect.width;
+            const py = (y - rect.top) / rect.height;
+            card.classList.add('pointer-active');
+            card.style.setProperty('--card-pointer-x', (px * 100) + '%');
+            card.style.setProperty('--card-pointer-y', (py * 100) + '%');
+
+            if (card.matches('#projects .project-card, .screenshot-card, #resume .card')) {
+                const rotateY = (px - .5) * 7;
+                const rotateX = (.5 - py) * 7;
+                card.style.transform = 'perspective(1000px) translateY(-7px) rotateX(' +
+                    rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg)';
+            }
+        });
+    }
+
+    document.addEventListener('pointermove', updatePointer, { passive: true });
+    document.addEventListener('pointerleave', () => {
+        document.querySelectorAll('.pointer-active').forEach(node => {
+            node.classList.remove('pointer-active');
+            node.style.removeProperty('--card-pointer-x');
+            node.style.removeProperty('--card-pointer-y');
+            node.style.removeProperty('transform');
+        });
+    });
+})();
