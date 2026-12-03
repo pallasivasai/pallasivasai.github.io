@@ -62,30 +62,30 @@ $(document).ready(function(){
     });
 });
 
-// === SAI QUERY-RETICLE: custom cursor with contextual hover response ===
+// === SAI MAGNETIC FLUID CURSOR ===
 (() => {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!finePointer || reduceMotion) return;
 
-  const frame = document.createElement('span');
-  const core = document.createElement('span');
-  frame.className = 'query-cursor';
-  core.className = 'query-cursor-core';
-  frame.setAttribute('aria-hidden', 'true');
-  core.setAttribute('aria-hidden', 'true');
-  document.body.append(frame, core);
-  document.body.classList.add('has-query-cursor');
+  const aura = document.createElement('span');
+  const dot = document.createElement('span');
+  aura.className = 'fluid-cursor-aura';
+  dot.className = 'fluid-cursor';
+  aura.setAttribute('aria-hidden', 'true');
+  dot.setAttribute('aria-hidden', 'true');
+  document.body.append(aura, dot);
+  document.body.classList.add('has-fluid-cursor');
 
-  let x = -100, y = -100, followX = x, followY = y, raf = 0;
+  let x = -100, y = -100, auraX = x, auraY = y, raf = 0;
 
-  const paint = () => {
-    followX += (x - followX) * 0.24;
-    followY += (y - followY) * 0.24;
-    frame.style.transform = 'translate(' + followX + 'px,' + followY + 'px) translate(-50%,-50%)';
-    core.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
-    if (Math.abs(x - followX) > .15 || Math.abs(y - followY) > .15) {
-      raf = requestAnimationFrame(paint);
+  const animate = () => {
+    auraX += (x - auraX) * 0.16;
+    auraY += (y - auraY) * 0.16;
+    aura.style.transform = 'translate(' + auraX + 'px,' + auraY + 'px) translate(-50%,-50%)';
+    dot.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+    if (Math.abs(x - auraX) > .12 || Math.abs(y - auraY) > .12) {
+      raf = requestAnimationFrame(animate);
     } else {
       raf = 0;
     }
@@ -94,19 +94,16 @@ $(document).ready(function(){
   document.addEventListener('pointermove', event => {
     x = event.clientX;
     y = event.clientY;
-    document.body.classList.add('query-cursor-ready');
-    if (!raf) raf = requestAnimationFrame(paint);
+    document.body.classList.add('fluid-cursor-ready');
+    if (!raf) raf = requestAnimationFrame(animate);
   }, { passive: true });
 
   document.addEventListener('pointerover', event => {
     const target = event.target.closest('a, button, [role="button"], .project-card, .expertise-item, .contact-action');
-    document.body.classList.toggle('query-cursor-hover', Boolean(target));
+    document.body.classList.toggle('fluid-cursor-hover', Boolean(target));
   }, { passive: true });
 
   document.addEventListener('pointerleave', () => {
-    document.body.classList.remove('query-cursor-ready', 'query-cursor-hover');
-  });
-  document.addEventListener('pointerenter', () => {
-    document.body.classList.add('query-cursor-ready');
+    document.body.classList.remove('fluid-cursor-ready', 'fluid-cursor-hover');
   });
 })();
