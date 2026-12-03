@@ -2007,72 +2007,100 @@ button:focus-visible {
     }
 }
 
-
-/* === SAI INTERACTIVE SQL LENS: high-visibility pointer feedback === */
-:root {
-  --pointer-x: 50vw;
-  --pointer-y: 35vh;
-  --pointer-glow: rgba(20, 150, 164, .13);
-}
+/* === SAI QUERY-RETICLE CURSOR ===
+   A compact SQL-console inspired cursor: outlined reticle, live core,
+   and a contextual action tag on interactive elements. */
 @media (hover: hover) and (pointer: fine) {
-  body::after {
-    content: "";
+  body.has-query-cursor,
+  body.has-query-cursor a,
+  body.has-query-cursor button,
+  body.has-query-cursor [role="button"] {
+    cursor: none !important;
+  }
+
+  .query-cursor,
+  .query-cursor-core {
     position: fixed;
-    inset: 0;
-    z-index: 5;
+    left: 0;
+    top: 0;
+    z-index: 10000;
     pointer-events: none;
-    background: radial-gradient(440px circle at var(--pointer-x) var(--pointer-y),
-      var(--pointer-glow), transparent 72%);
-    opacity: .9;
-    transition: opacity .2s ease;
+    opacity: 0;
+    transform: translate(-50%, -50%);
   }
-  #projects .project-card,
-  .expertise-item,
-  .contact-action,
-  .screenshot-card,
-  #resume .card,
-  .database-node {
-    --card-pointer-x: 50%;
-    --card-pointer-y: 50%;
-    transform-style: preserve-3d;
-    will-change: transform;
+
+  .query-cursor {
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(19, 139, 145, .9);
+    border-radius: 9px 4px 9px 4px;
+    background: rgba(19, 139, 145, .045);
+    box-shadow: 0 0 0 4px rgba(19, 139, 145, .055);
+    transition:
+      width .2s cubic-bezier(.2,.8,.2,1),
+      height .2s cubic-bezier(.2,.8,.2,1),
+      border-radius .2s ease,
+      background .2s ease,
+      box-shadow .2s ease,
+      opacity .15s ease;
   }
-  #projects .project-card::before,
-  .expertise-item::before,
-  .contact-action::before,
-  .screenshot-card::before,
-  #resume .card::before,
-  .database-node::before {
+
+  .query-cursor::before,
+  .query-cursor::after {
     content: "";
     position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    background: radial-gradient(260px circle at var(--card-pointer-x) var(--card-pointer-y),
-      rgba(35, 177, 190, .22), transparent 68%);
-    opacity: 0;
-    transition: opacity .22s ease;
+    background: #138b91;
+    opacity: .85;
   }
-  #projects .project-card.pointer-active::before,
-  .expertise-item.pointer-active::before,
-  .contact-action.pointer-active::before,
-  .screenshot-card.pointer-active::before,
-  #resume .card.pointer-active::before,
-  .database-node.pointer-active::before { opacity: 1; }
-  #projects .project-card.pointer-active {
-    border-color: rgba(20, 150, 164, .8);
-    box-shadow: 0 24px 55px rgba(10, 55, 75, .18), 0 0 0 1px rgba(20,150,164,.12);
+
+  .query-cursor::before {
+    width: 1px;
+    height: 9px;
+    left: 50%;
+    top: -5px;
   }
-  .expertise-item.pointer-active,
-  .contact-action.pointer-active,
-  .screenshot-card.pointer-active,
-  #resume .card.pointer-active,
-  .database-node.pointer-active {
-    border-color: rgba(20, 150, 164, .7);
-    box-shadow: 0 16px 38px rgba(10, 55, 75, .13);
+
+  .query-cursor::after {
+    width: 9px;
+    height: 1px;
+    top: 50%;
+    right: -5px;
+  }
+
+  .query-cursor-core {
+    width: 4px;
+    height: 4px;
+    border-radius: 2px;
+    background: #138b91;
+    box-shadow: 0 0 8px rgba(19, 139, 145, .55);
+    transition: opacity .12s ease;
+  }
+
+  body.has-query-cursor.query-cursor-ready .query-cursor,
+  body.has-query-cursor.query-cursor-ready .query-cursor-core {
+    opacity: 1;
+  }
+
+  body.has-query-cursor.query-cursor-hover .query-cursor {
+    width: 48px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(19, 139, 145, .11);
+    box-shadow: 0 0 0 5px rgba(19, 139, 145, .08), 0 7px 22px rgba(10, 50, 60, .12);
+  }
+
+  body.has-query-cursor.query-cursor-hover .query-cursor::before {
+    height: 5px;
+    top: -3px;
+  }
+
+  body.has-query-cursor.query-cursor-hover .query-cursor::after {
+    width: 5px;
+    right: -3px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  body::after { display: none !important; }
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .query-cursor,
+  .query-cursor-core { display: none !important; }
 }
