@@ -2070,3 +2070,32 @@ button:focus-visible {
   .fluid-cursor,
   .fluid-cursor-aura { display: none !important; }
 }
+
+
+/* =========================================================
+   PERFORMANCE + PERCEIVED SPEED
+   ========================================================= */
+.loader-wrapper {
+    transition: opacity .22s ease, visibility .22s ease;
+}
+.loader-wrapper.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+#about,
+#what-i-bring,
+#skills,
+#projects,
+#research,
+#resume,
+#contact {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+}
+.project-card {
+    animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .loader-wrapper { transition: none; }
+}
