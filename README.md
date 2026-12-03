@@ -82,13 +82,13 @@ The research explores database-level transaction controls, verification, audit l
 
 **Live Portfolio:** https://pallasivasai.github.io/
 
-**Resume:** https://drive.google.com/file/d/1GuWMwn2Hcqt02n7BkWlpE9FodMNswSWd/view?usp=sharing
+**Resume:** https://drive.google.com/file/d/15UQKHpIeNpFKeZR6AAxd0KHX6Zmp8Rir/view?usp=sharing
 
 ## 📫 Contact
 
 - LinkedIn: https://www.linkedin.com/in/pallasivasai/
 - GitHub: https://github.com/pallasivasai
-- Email: imsivasai01@gmail.com
+- Email: psivasai.dev@gmail.com
 
 ## 🚀 What I Bring
 
