@@ -1685,3 +1685,324 @@ body {
         line-height: 1.7;
     }
 }
+
+
+/* =========================================================
+   SQL WORKBENCH INTERACTIONS — PREMIUM HOVER SYSTEM
+   Subtle database-console inspired interactions; no JS required.
+   ========================================================= */
+
+:root {
+    --sql-accent: #0f8b8d;
+    --sql-accent-soft: rgba(15, 139, 141, .10);
+    --sql-line: rgba(37, 99, 235, .16);
+}
+
+/* Navigation: precise query-like underline */
+.nav-bar a:not(.icon) {
+    position: relative;
+    transition: color .22s ease, background .22s ease, transform .22s ease;
+}
+
+.nav-bar a:not(.icon)::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--sql-accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .24s ease;
+}
+
+.nav-bar a:hover:not(.active,.icon)::after {
+    transform: scaleX(1);
+}
+
+/* SQL project cards: fine grid, moving query accent and restrained lift */
+#projects .project-card {
+    isolation: isolate;
+    border-color: #d7e2ef;
+    transition: transform .32s cubic-bezier(.2,.75,.25,1),
+                box-shadow .32s ease, border-color .32s ease;
+}
+
+#projects .project-card::before {
+    height: 3px;
+    transform: scaleX(.18);
+    transform-origin: left;
+    transition: transform .38s cubic-bezier(.2,.75,.25,1), height .25s ease;
+}
+
+#projects .project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background-image:
+        linear-gradient(var(--sql-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--sql-line) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(135deg, rgba(0,0,0,.45), transparent 58%);
+    transition: opacity .3s ease;
+}
+
+#projects .project-card:hover {
+    transform: translateY(-6px);
+    border-color: #8eb7d8;
+    box-shadow: 0 22px 48px rgba(11, 31, 58, .13),
+                0 0 0 1px rgba(37, 99, 235, .05);
+}
+
+#projects .project-card:hover::before {
+    height: 4px;
+    transform: scaleX(1);
+}
+
+#projects .project-card:hover::after {
+    opacity: .55;
+}
+
+.project-title {
+    transition: color .22s ease, transform .22s ease;
+}
+
+#projects .project-card:hover .project-title {
+    color: #174f83;
+    transform: translateX(3px);
+}
+
+.project-evidence {
+    transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.project-card:hover .project-evidence {
+    background: #edf8fa;
+    border-left-color: var(--sql-accent);
+    transform: translateX(2px);
+}
+
+/* SQL type chips: crisp highlight instead of generic scaling */
+.project-tech .tech-badge,
+.core-expertise span,
+.contact-focus span,
+.db-pill-row span,
+.db-relation-row span {
+    transition: color .2s ease, background .2s ease, border-color .2s ease,
+                box-shadow .2s ease, transform .2s ease;
+}
+
+.project-tech .tech-badge:hover,
+.core-expertise span:hover,
+.contact-focus span:hover,
+.db-pill-row span:hover,
+.db-relation-row span:hover {
+    color: #075e63;
+    background: #e7f7f6;
+    border-color: #82c9c5;
+    box-shadow: 0 4px 12px rgba(15, 139, 141, .10);
+    transform: translateY(-2px);
+}
+
+/* Database architecture: nodes illuminate like an active query plan */
+.db-node {
+    position: relative;
+    transition: transform .24s ease, border-color .24s ease,
+                box-shadow .24s ease, background .24s ease;
+}
+
+.db-node:hover {
+    transform: translateY(-4px);
+    border-color: #70b7c0;
+    background: #fbffff;
+    box-shadow: 0 10px 22px rgba(15, 90, 115, .12);
+}
+
+.db-node:hover i {
+    color: var(--sql-accent);
+}
+
+.db-node i {
+    transition: color .22s ease, transform .22s ease;
+}
+
+.db-node:hover i {
+    transform: translateY(-2px);
+}
+
+/* Skills: progress bars reveal a restrained highlight on hover */
+#skills .container {
+    transition: box-shadow .25s ease, background .25s ease;
+}
+
+#skills .container:hover {
+    background: #dce8f4;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .07);
+}
+
+#skills .skill {
+    position: relative;
+    overflow: hidden;
+    transition: filter .25s ease, box-shadow .25s ease;
+}
+
+#skills .skill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -45%;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
+    transform: skewX(-22deg);
+    transition: left .55s ease;
+}
+
+#skills .container:hover .skill {
+    filter: saturate(1.12);
+    box-shadow: 0 3px 12px rgba(37, 99, 235, .22);
+}
+
+#skills .container:hover .skill::after {
+    left: 120%;
+}
+
+/* Profile / metrics / resume surfaces */
+.expertise-item,
+.project-metrics > div,
+.resume-cta,
+#resume .card,
+.contact-card {
+    transition: transform .28s cubic-bezier(.2,.75,.25,1),
+                border-color .28s ease, box-shadow .28s ease;
+}
+
+.expertise-item:hover,
+.project-metrics > div:hover,
+#resume .card:hover {
+    transform: translateY(-5px);
+    border-color: #a9c8e5;
+    box-shadow: 0 16px 34px rgba(11, 31, 58, .11);
+}
+
+.project-metrics > div strong {
+    transition: color .22s ease, transform .22s ease;
+}
+
+.project-metrics > div:hover strong {
+    color: var(--sql-accent);
+    transform: translateY(-2px);
+}
+
+.resume-cta:hover,
+.contact-card:hover {
+    border-color: #b5cde5;
+    box-shadow: 0 22px 48px rgba(11, 31, 58, .11);
+}
+
+/* Screenshot previews: magnify the evidence, not the whole layout */
+.screenshot-card {
+    transition: transform .28s ease, border-color .28s ease,
+                box-shadow .28s ease;
+}
+
+.screenshot-card img {
+    transition: transform .45s cubic-bezier(.2,.75,.25,1), filter .3s ease;
+}
+
+.screenshot-card:hover {
+    transform: translateY(-5px);
+    border-color: #83b8d8;
+    box-shadow: 0 14px 28px rgba(11, 31, 58, .13);
+}
+
+.screenshot-card:hover img {
+    transform: scale(1.035);
+    filter: saturate(1.06) contrast(1.02);
+}
+
+/* Contact actions: subtle active-row treatment */
+.contact-action {
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-action::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--blue), var(--sql-accent));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform .24s ease;
+}
+
+.contact-action:hover {
+    transform: translateY(-4px);
+    border-color: #9fc2df;
+    box-shadow: 0 13px 28px rgba(11, 31, 58, .10);
+}
+
+.contact-action:hover::before {
+    transform: scaleY(1);
+}
+
+.contact-action > i:first-child {
+    transition: color .22s ease, background .22s ease, transform .22s ease;
+}
+
+.contact-action:hover > i:first-child {
+    color: #ffffff;
+    background: var(--sql-accent);
+    transform: rotate(-4deg);
+}
+
+.contact-action .action-arrow {
+    transition: color .22s ease, transform .22s ease;
+}
+
+.contact-action:hover .action-arrow {
+    color: var(--sql-accent);
+    transform: translateX(3px);
+}
+
+/* Clear keyboard focus for recruiters navigating without a mouse */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid rgba(15, 139, 141, .55);
+    outline-offset: 3px;
+    border-radius: 7px;
+}
+
+/* Keep interactions comfortable on touch screens and for reduced motion */
+@media (hover: none) {
+    #projects .project-card:hover,
+    .expertise-item:hover,
+    .project-metrics > div:hover,
+    #resume .card:hover,
+    .screenshot-card:hover,
+    .contact-action:hover {
+        transform: none;
+    }
+
+    #projects .project-card:hover::after {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
