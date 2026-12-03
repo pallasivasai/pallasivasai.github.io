@@ -2007,100 +2007,66 @@ button:focus-visible {
     }
 }
 
-/* === SAI QUERY-RETICLE CURSOR ===
-   A compact SQL-console inspired cursor: outlined reticle, live core,
-   and a contextual action tag on interactive elements. */
+/* === SAI MAGNETIC FLUID CURSOR ===
+   Minimal luminous point with a soft, delayed fluid aura. */
 @media (hover: hover) and (pointer: fine) {
-  body.has-query-cursor,
-  body.has-query-cursor a,
-  body.has-query-cursor button,
-  body.has-query-cursor [role="button"] {
+  body.has-fluid-cursor,
+  body.has-fluid-cursor a,
+  body.has-fluid-cursor button,
+  body.has-fluid-cursor [role="button"] {
     cursor: none !important;
   }
 
-  .query-cursor,
-  .query-cursor-core {
+  .fluid-cursor,
+  .fluid-cursor-aura {
     position: fixed;
     left: 0;
     top: 0;
     z-index: 10000;
     pointer-events: none;
+    border-radius: 50%;
     opacity: 0;
     transform: translate(-50%, -50%);
   }
 
-  .query-cursor {
-    width: 30px;
-    height: 30px;
-    border: 1px solid rgba(19, 139, 145, .9);
-    border-radius: 9px 4px 9px 4px;
-    background: rgba(19, 139, 145, .045);
-    box-shadow: 0 0 0 4px rgba(19, 139, 145, .055);
-    transition:
-      width .2s cubic-bezier(.2,.8,.2,1),
-      height .2s cubic-bezier(.2,.8,.2,1),
-      border-radius .2s ease,
-      background .2s ease,
-      box-shadow .2s ease,
-      opacity .15s ease;
+  .fluid-cursor {
+    width: 7px;
+    height: 7px;
+    background: #0f8b8d;
+    box-shadow: 0 0 0 4px rgba(15,139,141,.10), 0 0 15px rgba(15,139,141,.42);
+    transition: width .22s ease, height .22s ease, background .22s ease, opacity .15s ease;
   }
 
-  .query-cursor::before,
-  .query-cursor::after {
-    content: "";
-    position: absolute;
-    background: #138b91;
-    opacity: .85;
+  .fluid-cursor-aura {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(15,139,141,.25);
+    background: radial-gradient(circle, rgba(15,139,141,.12), rgba(15,139,141,.025) 62%, transparent 72%);
+    filter: blur(.2px);
+    transition: width .28s cubic-bezier(.2,.8,.2,1), height .28s cubic-bezier(.2,.8,.2,1),
+                border-color .28s ease, background .28s ease, opacity .15s ease;
   }
 
-  .query-cursor::before {
-    width: 1px;
-    height: 9px;
-    left: 50%;
-    top: -5px;
-  }
-
-  .query-cursor::after {
-    width: 9px;
-    height: 1px;
-    top: 50%;
-    right: -5px;
-  }
-
-  .query-cursor-core {
-    width: 4px;
-    height: 4px;
-    border-radius: 2px;
-    background: #138b91;
-    box-shadow: 0 0 8px rgba(19, 139, 145, .55);
-    transition: opacity .12s ease;
-  }
-
-  body.has-query-cursor.query-cursor-ready .query-cursor,
-  body.has-query-cursor.query-cursor-ready .query-cursor-core {
+  body.has-fluid-cursor.fluid-cursor-ready .fluid-cursor,
+  body.has-fluid-cursor.fluid-cursor-ready .fluid-cursor-aura {
     opacity: 1;
   }
 
-  body.has-query-cursor.query-cursor-hover .query-cursor {
+  body.has-fluid-cursor.fluid-cursor-hover .fluid-cursor {
+    width: 10px;
+    height: 10px;
+    background: #087477;
+  }
+
+  body.has-fluid-cursor.fluid-cursor-hover .fluid-cursor-aura {
     width: 48px;
-    height: 36px;
-    border-radius: 10px;
-    background: rgba(19, 139, 145, .11);
-    box-shadow: 0 0 0 5px rgba(19, 139, 145, .08), 0 7px 22px rgba(10, 50, 60, .12);
-  }
-
-  body.has-query-cursor.query-cursor-hover .query-cursor::before {
-    height: 5px;
-    top: -3px;
-  }
-
-  body.has-query-cursor.query-cursor-hover .query-cursor::after {
-    width: 5px;
-    right: -3px;
+    height: 48px;
+    border-color: rgba(15,139,141,.42);
+    background: radial-gradient(circle, rgba(15,139,141,.16), rgba(15,139,141,.035) 65%, transparent 74%);
   }
 }
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .query-cursor,
-  .query-cursor-core { display: none !important; }
+  .fluid-cursor,
+  .fluid-cursor-aura { display: none !important; }
 }
