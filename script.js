@@ -62,70 +62,51 @@ $(document).ready(function(){
     });
 });
 
+// === SAI QUERY-RETICLE: custom cursor with contextual hover response ===
+(() => {
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!finePointer || reduceMotion) return;
 
-// === SAI SQL LENS: live mouse detection, spotlight and 3D card response ===
-(function () {
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!finePointer || reducedMotion) return;
+  const frame = document.createElement('span');
+  const core = document.createElement('span');
+  frame.className = 'query-cursor';
+  core.className = 'query-cursor-core';
+  frame.setAttribute('aria-hidden', 'true');
+  core.setAttribute('aria-hidden', 'true');
+  document.body.append(frame, core);
+  document.body.classList.add('has-query-cursor');
 
-    const targets = [
-        '#projects .project-card', '.expertise-item', '.contact-action',
-        '.screenshot-card', '#resume .card', '.database-node'
-    ].join(',');
+  let x = -100, y = -100, followX = x, followY = y, raf = 0;
 
-    let rafPending = false;
-    let latestEvent = null;
-
-    function updatePointer(event) {
-        latestEvent = event;
-        if (rafPending) return;
-        rafPending = true;
-        requestAnimationFrame(() => {
-            rafPending = false;
-            if (!latestEvent) return;
-            const x = latestEvent.clientX;
-            const y = latestEvent.clientY;
-            document.documentElement.style.setProperty('--pointer-x', x + 'px');
-            document.documentElement.style.setProperty('--pointer-y', y + 'px');
-
-            const el = document.elementFromPoint(x, y);
-            const card = el && el.closest(targets);
-            document.querySelectorAll('.pointer-active').forEach(node => {
-                if (node !== card) {
-                    node.classList.remove('pointer-active');
-                    node.style.removeProperty('--card-pointer-x');
-                    node.style.removeProperty('--card-pointer-y');
-                    node.style.removeProperty('--pointer-rotate-x');
-                    node.style.removeProperty('--pointer-rotate-y');
-                    node.style.removeProperty('transform');
-                }
-            });
-            if (!card) return;
-
-            const rect = card.getBoundingClientRect();
-            const px = (x - rect.left) / rect.width;
-            const py = (y - rect.top) / rect.height;
-            card.classList.add('pointer-active');
-            card.style.setProperty('--card-pointer-x', (px * 100) + '%');
-            card.style.setProperty('--card-pointer-y', (py * 100) + '%');
-
-            if (card.matches('#projects .project-card, .screenshot-card, #resume .card')) {
-                const rotateY = (px - .5) * 7;
-                const rotateX = (.5 - py) * 7;
-                card.style.transform = 'perspective(1000px) translateY(-7px) rotateX(' +
-                    rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg)';
-            }
-        });
+  const paint = () => {
+    followX += (x - followX) * 0.24;
+    followY += (y - followY) * 0.24;
+    frame.style.transform = 'translate(' + followX + 'px,' + followY + 'px) translate(-50%,-50%)';
+    core.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+    if (Math.abs(x - followX) > .15 || Math.abs(y - followY) > .15) {
+      raf = requestAnimationFrame(paint);
+    } else {
+      raf = 0;
     }
+  };
 
-    document.addEventListener('pointermove', updatePointer, { passive: true });
-    document.addEventListener('pointerleave', () => {
-        document.querySelectorAll('.pointer-active').forEach(node => {
-            node.classList.remove('pointer-active');
-            node.style.removeProperty('--card-pointer-x');
-            node.style.removeProperty('--card-pointer-y');
-            node.style.removeProperty('transform');
-        });
-    });
+  document.addEventListener('pointermove', event => {
+    x = event.clientX;
+    y = event.clientY;
+    document.body.classList.add('query-cursor-ready');
+    if (!raf) raf = requestAnimationFrame(paint);
+  }, { passive: true });
+
+  document.addEventListener('pointerover', event => {
+    const target = event.target.closest('a, button, [role="button"], .project-card, .expertise-item, .contact-action');
+    document.body.classList.toggle('query-cursor-hover', Boolean(target));
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', () => {
+    document.body.classList.remove('query-cursor-ready', 'query-cursor-hover');
+  });
+  document.addEventListener('pointerenter', () => {
+    document.body.classList.add('query-cursor-ready');
+  });
 })();
