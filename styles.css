@@ -2099,3 +2099,18 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .loader-wrapper { transition: none; }
 }
+
+
+/* Education period label */
+.education-period {
+    display: inline-block;
+    margin: 10px 0 4px;
+    padding: 5px 12px;
+    border: 1px solid #cbd8e8;
+    border-radius: 5px;
+    background: #edf4fc;
+    color: #234a78;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .2px;
+}
