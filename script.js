@@ -2,6 +2,21 @@
 (() => {
   const body = document.body;
 
+  // Remove the intro overlay as soon as the document is ready; do not wait for images.
+  const hideLoader = () => {
+    const loader = document.querySelector('.loader-wrapper');
+    if (!loader) return;
+    requestAnimationFrame(() => {
+      loader.classList.add('is-hidden');
+      window.setTimeout(() => loader.remove(), 260);
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideLoader, { once: true });
+  } else {
+    hideLoader();
+  }
+
   // Lightweight type rotation, replacing the external Typed.js dependency.
   const typedTarget = document.querySelector('.animate');
   if (typedTarget) {
