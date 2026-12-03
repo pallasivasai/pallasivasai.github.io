@@ -2006,3 +2006,73 @@ button:focus-visible {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* === SAI INTERACTIVE SQL LENS: high-visibility pointer feedback === */
+:root {
+  --pointer-x: 50vw;
+  --pointer-y: 35vh;
+  --pointer-glow: rgba(20, 150, 164, .13);
+}
+@media (hover: hover) and (pointer: fine) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: radial-gradient(440px circle at var(--pointer-x) var(--pointer-y),
+      var(--pointer-glow), transparent 72%);
+    opacity: .9;
+    transition: opacity .2s ease;
+  }
+  #projects .project-card,
+  .expertise-item,
+  .contact-action,
+  .screenshot-card,
+  #resume .card,
+  .database-node {
+    --card-pointer-x: 50%;
+    --card-pointer-y: 50%;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  #projects .project-card::before,
+  .expertise-item::before,
+  .contact-action::before,
+  .screenshot-card::before,
+  #resume .card::before,
+  .database-node::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--card-pointer-x) var(--card-pointer-y),
+      rgba(35, 177, 190, .22), transparent 68%);
+    opacity: 0;
+    transition: opacity .22s ease;
+  }
+  #projects .project-card.pointer-active::before,
+  .expertise-item.pointer-active::before,
+  .contact-action.pointer-active::before,
+  .screenshot-card.pointer-active::before,
+  #resume .card.pointer-active::before,
+  .database-node.pointer-active::before { opacity: 1; }
+  #projects .project-card.pointer-active {
+    border-color: rgba(20, 150, 164, .8);
+    box-shadow: 0 24px 55px rgba(10, 55, 75, .18), 0 0 0 1px rgba(20,150,164,.12);
+  }
+  .expertise-item.pointer-active,
+  .contact-action.pointer-active,
+  .screenshot-card.pointer-active,
+  #resume .card.pointer-active,
+  .database-node.pointer-active {
+    border-color: rgba(20, 150, 164, .7);
+    box-shadow: 0 16px 38px rgba(10, 55, 75, .13);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { display: none !important; }
+}
